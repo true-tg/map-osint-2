@@ -13,12 +13,14 @@
 <main id="work"><div id="stage"><div id="map"></div><div id="pip" hidden></div><canvas id="overlay"></canvas><div id="safe"></div><div id="gattr" hidden><b translate="no">Google Maps</b> <span id="gcopy"></span></div></div></main>
 <button id="toggle" title="Сховати панель (H)">☰</button>
 <aside id="panel">
-<nav><button data-go="map" class="on">Карта</button><button data-go="strike">Удари</button><button data-go="target">Цілі</button><button data-go="hud">Експорт</button></nav>
+<button class="primary ai-open">Імпорт сценарію від ШІ</button>
+<nav><button data-go="map" class="on" title="Карта та шари (1)">🗺<small>1 Карта</small></button><button data-go="strike" title="Траєкторії ударів (2)">🚀<small>2 Удари</small></button><button data-go="target" title="Атаковані міста (3)">🎯<small>3 Цілі</small></button><button data-go="hud" title="HUD, експорт, проєкт (4)">💾<small>4 Експорт</small></button></nav>
 <section data-tab="map">
   <select id="preset"><option value="16:9">16:9</option><option value="4:5">4:5</option><option value="9:16">9:16</option></select>
   <select id="clean"><option value="off">Повна інфографіка</option><option value="notext">Приховати весь текст</option><option value="base">Чиста підкладка з містами</option></select>
   <label class="row"><input type="checkbox" id="showSafe" checked> Безпечна зона</label>
   <label class="row"><input type="checkbox" id="pipOn"> Мінікарта аеродромів</label>
+  <select id="pipMode" aria-label="Охоплення мінікарти"><option value="eu">Європейська частина РФ</option><option value="all">Вся РФ (до Далекого Сходу)</option><option value="auto">Автофокус на активні бази</option></select>
   <label>ТОТ, GeoJSON-файл <input type="file" id="geoFile" accept=".json,.geojson"></label>
   <input id="geoUrl" placeholder="або URL GeoJSON, потім Enter">
   <label>Підкладка <select id="base"><option value="osm">OpenFreeMap</option><option value="google">Google Terrain (лише перегляд)</option></select></label>
@@ -40,7 +42,7 @@
   <select id="weapon" aria-label="Засіб ураження"></select>
   <label>Кількість одиниць <input type="number" id="units" min="1" value="4"></label>
   <label>Ліній у пучку <input type="range" id="spread" min="1" max="8" value="1"></label>
-  <input id="badge" placeholder="Плашка: ПУ ОТРК «Іскандер-М» | БР 9М723 ×4">
+  <textarea id="badge" rows="2" placeholder="Плашка: ПУ ОТРК «Іскандер-М» | БР 9М723 ×4"></textarea>
   <button id="draw">Почати маршрут</button><button id="finish">Завершити (Enter)</button><button id="undo">Крок назад</button><button id="delStrike">Видалити вибраний</button>
   <div id="strikes"></div>
 </section>
@@ -48,23 +50,33 @@
   <select id="city" aria-label="Місто"></select><button id="addCity">Атакувати місто</button><button id="pickTarget">Довільна ціль кліком</button>
   <div id="targets"></div>
   <label>Інтенсивність <input type="range" id="power" min="1" max="10" value="5"></label>
-  <label>Радіус світіння <input type="range" id="radius" min="20" max="160" value="60"></label>
+  <label>Радіус кільця <input type="range" id="radius" min="18" max="60" value="28"></label>
   <label>Розмір назви <input type="range" id="size" min="11" max="40" value="20"></label>
   <button id="delTarget">Зняти вибрану ціль</button>
 </section>
 <section data-tab="hud" hidden>
   <input id="title" aria-label="Заголовок"><input id="sub" placeholder="Підзаголовок"><input id="date" placeholder="Дата, напр. ніч на 28 грудня 2026">
-  <textarea id="legend" rows="4" placeholder="Порожньо: автопідрахунок. Вручну: 34 × Х-101"></textarea>
+  <textarea id="legend" rows="4" placeholder="Порожньо: автопідрахунок. Вручну: 40 | КР Х-101 | Ту-160, Ту-95МС"></textarea>
   <label>PNG-логотип <input type="file" id="logo" accept="image/png"></label>
   <label>Прозорість <input type="range" id="logoAlpha" min="0.1" max="1" step="0.05" value="0.8"></label>
   <label>Масштаб <input type="range" id="logoScale" min="0.3" max="2.5" step="0.1" value="1"></label>
   <select id="res" aria-label="Роздільність 16:9"><option value="2560">16:9 у 2560×1440</option><option value="3840">16:9 у 3840×2160</option></select>
+  <button class="ai-open">Імпорт сценарію від ШІ</button>
   <button id="png" class="primary">Експорт у PNG</button>
   <button id="save">Зберегти в браузері</button><button id="load">Відкрити з браузера</button><button id="download">Завантажити JSON</button>
   <label>Відкрити JSON <input type="file" id="open" accept=".json"></label>
 </section>
 <p id="status" role="status"></p>
 </aside>
+<dialog id="ai">
+  <h2>Імпорт сценарію від ШІ</h2>
+  <button id="aiCopy">Скопіювати промт-конвертер для ШІ</button>
+  <textarea id="aiText" rows="10" placeholder="Вставте сюди JSON-відповідь ШІ"></textarea>
+  <label class="row"><input type="checkbox" id="aiAppend"> Додати до поточного проєкту</label>
+  <button id="aiApply" class="primary">Застосувати сценарій</button>
+  <button id="aiClose">Закрити</button>
+  <p id="aiStatus" role="status"></p>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>
