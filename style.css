@@ -1,0 +1,34 @@
+:root{--bg:#0b0d0f;--panel:#171a1f;--line:#2c3138;--text:#e6e8ea;--muted:#9aa1a9;--hot:#ff5a4f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;overflow:hidden;background:var(--bg);color:var(--text);font:13px "Noto Sans",sans-serif}
+#work{flex:1;min-width:0;display:grid;place-items:center;container-type:size}
+#stage{position:relative;width:min(100cqw,100cqh*var(--ar,1.7778));aspect-ratio:var(--ar,1.7778)}
+#map,#overlay,#safe{position:absolute;inset:0;width:100%;height:100%}
+#overlay,#safe{pointer-events:none}
+#safe{inset:5%;width:auto;height:auto;border:1px dashed #ffffff55}
+#stage.story #safe{inset:14% 6% 20%}
+#panel{width:300px;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);padding:0 14px 20px}
+body.clean #panel{display:none}
+#toggle{position:fixed;top:8px;right:8px;z-index:5;width:34px;opacity:.6}
+section{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+section:first-child{padding-top:48px}
+h2{margin:0;font:700 14px "Exo 2",sans-serif}
+input,select,textarea,button{font:inherit;color:var(--text);background:#0f1114;border:1px solid var(--line);border-radius:4px;padding:6px 8px;width:100%}
+input[type=checkbox]{width:auto}
+input[type=range]{padding:0;accent-color:var(--hot)}
+label{display:grid;gap:3px;color:var(--muted)}
+label.row{display:flex;gap:6px;align-items:center}
+button{cursor:pointer}
+button:hover{border-color:var(--muted)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+button.primary,button.on{background:var(--hot);color:#111;font-weight:700}
+#list{max-height:220px;overflow-y:auto}
+#list button,#routes button{text-align:left;border:0;background:none;padding:4px}
+#list button[data-s=active]{color:var(--hot);font-weight:700}
+#list button[data-s=target]{color:#ffb14a;font-weight:700}
+#editor{display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:4px}
+#status{margin:0;color:var(--muted)}
+@media(max-width:700px){body{flex-direction:column}#panel{width:100%;height:50vh}#work{min-height:0}}
+#gattr{position:absolute;right:10px;bottom:5px;font:11px Roboto,Arial,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+#gattr b{font-size:16px;font-weight:500;margin-right:8px}
